@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Grokrunner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ── RESET & THEME ── */
+        /* ── RESET & THEME ── */
+/* ── RESET & THEME ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --bg: #ffffff; --text: #111111; --nav-bg: #ffffff; --circle: #7a1818; --accent: #c0392b; --card-bg: #ffffff; --line-color: rgba(0,0,0,0.2); --td: 0.45s; }
+[data-theme="dark"] { --bg: #0d0d0d; --text: #ffffff; --nav-bg: #0d0d0d; --card-bg: #000000; --line-color: rgba(255,255,255,0.3); }
+
+body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; transition: background var(--td), color var(--td); overflow-x: hidden; width: 100%; }
+
+/* ── HEADER ── */
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: var(--nav-bg); border-bottom: 1px solid var(--line-color); }
+.nav-row1 { display: flex; align-items: center; justify-content: space-between; padding: 13px 38px; }
+.nav-row2 { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 5vw, 60px); padding-bottom: 13px; }
+.logo { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.5rem; text-decoration: none; color: var(--text); }
+.logo .kru { color: var(--accent); }
+.nav-link, .cart-status { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; text-decoration: none; color: var(--text) !important; font-size: 0.9rem; transition: 0.3s; }
+
+/* ── HERO ── */
+.hero { 
+    position: relative; 
+    width: 100%; 
+    height: 100vh; 
+    overflow: visible; 
+    z-index: 10; 
+}
+
+/* Perfect Horizontal & Vertical Centering */
+.hero-brand { 
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', cursive; 
+    font-size: clamp(5rem, 18vw, 15rem); 
+    z-index: 3; 
+    text-align: center;
+    width: 100%;
+    opacity: 0;
+    animation: fadeUp 1s .3s forwards;
+}
+
+.circle { 
+    position: absolute; 
+    width: clamp(250px, 30vw, 450px); 
+    height: clamp(250px, 30vw, 450px); 
+    border-radius: 50%; 
+    background: var(--circle); 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%) scale(0); 
+    animation: popCircle .8s .2s forwards; 
+    z-index: 1; 
+}
+
+.character { 
+    position: absolute; 
+    left: 50%; 
+    bottom: 0; 
+    transform: translateX(-50%); 
+    height: 85vh; 
+    z-index: 100; 
+    pointer-events: none;
+    opacity: 0;
+    animation: riseChar 1s 0.5s cubic-bezier(.22,1,.36,1) forwards; 
+}
+
+/* ── TICKER ── */
+.ticker-outer { 
+    position: absolute; 
+    bottom: 15%; 
+    width: 120%; 
+    left: -10%; 
+    transform: rotate(-2deg); 
+    z-index: 2; 
+    overflow: hidden;
+}
+.ticker-track { 
+    display: flex; 
+    width: max-content;
+    animation: tscroll 20s linear infinite; 
+}
+.ticker-word { 
+    font-family: 'Oswald', sans-serif; 
+    font-weight: 700; 
+    padding: 0 40px; 
+    text-transform: uppercase; 
+    opacity: 0.5; 
+    white-space: nowrap;
+}
+
+/* ── AIRPODS SECTION ── */
+.airpods-section { 
+    padding: 0 5% 100px; 
+    display: flex; 
+    justify-content: center; 
+    position: relative; 
+    z-index: 5; 
+    background: var(--bg);
+}
+
+.card { 
+    width: 100%; 
+    max-width: 1100px; 
+    height: 500px; 
+    border: 3px solid var(--text); 
+    position: relative; 
+    background: var(--card-bg); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: 4px; 
+}
+
+.top-heading { position: absolute; top: 20px; text-transform: uppercase; font-weight: 900; }
+.img-wrapper { width: 300px; cursor: pointer; z-index: 5; }
+.img-wrapper img { width: 100%; transition: 0.5s; }
+.left-panel { position: absolute; left: 60px; max-width: 250px; }
+.right-panel { position: absolute; right: 60px; text-align: right; font-weight: 900; text-transform: uppercase; }
+.hidden { display: none; }
+
+/* ── DESKTOP & MOBILE FIXES ── */
+@media (max-width: 1024px) {
+    .left-panel, .right-panel { position: static; margin: 0 20px; }
+    .card { justify-content: space-around; }
+}
+
+@media (max-width: 768px) {
+    .hero { height: 80vh; }
+    .character { height: 55vh; }
+    .hero-brand { font-size: 5rem; }
+    .nav-row2 { display: none; }
+    .card { flex-direction: column; height: auto; padding: 80px 20px 40px; }
+    .left-panel, .right-panel { position: static; text-align: center; margin: 15px 0; }
+    .img-wrapper { width: 220px; }
+    .ticker-outer { bottom: 8%; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes popCircle { to { transform: translate(-50%, -50%) scale(1); } }
+@keyframes riseChar { from { opacity: 0; transform: translateX(-50%) translateY(50px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+@keyframes tscroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* 1. Force the body and html to never scroll sideways */
+html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 2. Tighten the ticker so it doesn't create "ghost space" on the right */
+.ticker-outer { 
+    width: 150%; /* Keep it wide for the rotation */
+    left: -25%;  /* Center it so the "extra" is equal on both sides */
+    overflow: hidden;
+}
+
+/* 3. Mobile Specific cleanup */
+@media (max-width: 768px) {
+    .hero {
+        width: 100%;
+        overflow: hidden; /* This acts as a safety net */
+    }
+    
+    .ticker-outer {
+        width: 200%; /* Wider on mobile to ensure no edges show when rotated */
+        left: -50%;
+    }
+}
+/* Ensure Hamburger is visible on mobile */
+.hamburger { 
+    display: none; 
+    flex-direction: column; 
+    gap: 5px; 
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+    padding: 10px;
+    z-index: 300; /* Higher than header */
+}
+
+.hamburger span { 
+    width: 25px; 
+    height: 3px; 
+    background: var(--text); 
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+/* The actual slide-down menu */
+.mobile-menu { 
+    display: none; 
+    position: fixed; 
+    top: 60px; /* Right below header */
+    left: 0; 
+    right: 0; 
+    background: var(--nav-bg); 
+    padding: 40px 20px; 
+    flex-direction: column; 
+    gap: 25px; 
+    z-index: 250; 
+    border-bottom: 2px solid var(--text); 
+    text-align: center;
+    transform: translateY(-100%);
+    transition: transform 0.4s ease-in-out;
+}
+
+.mobile-menu.open { 
+    display: flex; 
+    transform: translateY(0);
+}
+
+/* Show hamburger only on mobile */
+@media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-row2 { display: none !important; }
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-row1">
+        <a class="logo" href="index.html">Gro<span class="kru">kru</span>nner</a>
+        <div style="display:flex; align-items:center;">
+            <button class="theme-btn" onclick="toggleTheme()"><div class="b"></div><div class="b"></div></button>
+            <a href="cart.html" class="cart-status">Cart <span id="cartCount">0</span></a>
+            <button class="hamburger" onclick="toggleMenu()" style="margin-left:15px;"><span></span><span></span><span></span></button>
+        </div>
+
+    </div>
+
+    <nav class="nav-row2">
+        <a class="nav-link" href="about.html">About us</a>
+        <a class="nav-link" href="product.html">Products</a>
+        <a class="nav-link" href="contact.html">Contact us</a>
+    </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a class="nav-link" href="about.html" style="font-size: 1.5rem;">About us</a>
+    <a class="nav-link" href="product.html" style="font-size: 1.5rem;">Products</a>
+    <a class="nav-link" href="contact.html" style="font-size: 1.5rem;">Contact us</a>
+</div>
+
+<section class="hero">
+    <div class="hero-brand">Gro<span class="kru">kru</span>nner</div>
+    <div class="circle"></div>
+    <img class="character" src="Gemini_Generated_Image_7vtftu7vtftu7vtf-removebg-preview.png" alt="Character">
+  <div class="ticker-outer">
+    <div class="ticker-track">
+        <span class="ticker-word">TOP QUALITY ONLY — BEST PRODUCTS EVER —</span>
+        <span class="ticker-word">TOP QUALITY ONLY — BEST PRODUCTS EVER —</span>
+        <span class="ticker-word">TOP QUALITY ONLY — BEST PRODUCTS EVER —</span>
+        <span class="ticker-word">TOP QUALITY ONLY — BEST PRODUCTS EVER —</span>
+        <span class="ticker-word">TOP QUALITY ONLY — BEST PRODUCTS EVER —</span>
+        <span class="ticker-word">TOP QUALITY ONLY — BEST PRODUCTS EVER —</span>
+        <span class="ticker-word">TOP QUALITY ONLY — BEST PRODUCTS EVER —</span>
+        <span class="ticker-word">TOP QUALITY ONLY — BEST PRODUCTS EVER —</span>
+    </div>
+</div>
+</section>
+
+<section class="airpods-section">
+    <div class="card">
+        <div class="top-heading"><h1>Top Product</h1></div>
+        <div class="left-panel">
+            <h2 style="font-weight:900;">AirPods Pro 3</h2>
+            <p style="font-size:0.8rem; opacity:0.7;">2× better Active Noise Cancellation (ANC).</p>
+        </div>
+        <div class="img-wrapper" onclick="toggleTheme()">
+            <img id="imgWhite" src="hero__b0eal3mn03ua_large-removebg-preview.png">
+            <img id="imgBlack" src="Gemini_Generated_Image_m4vga5m4vga5m4vg-removebg-preview.png" class="hidden">
+        </div>
+        <div class="right-panel">
+            <div id="colorLabel">COLOR: WHITE</div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function toggleTheme() {
+        const h = document.documentElement;
+        const isDark = h.getAttribute('data-theme') === 'dark';
+        const newTheme = isDark ? 'light' : 'dark';
+        h.setAttribute('data-theme', newTheme);
+        localStorage.setItem('grok_theme', newTheme);
+        updateAirPodsUI(newTheme);
+    }
+
+    function updateAirPodsUI(theme) {
+        const imgW = document.getElementById('imgWhite');
+        const imgB = document.getElementById('imgBlack');
+        const label = document.getElementById('colorLabel');
+        if (theme === 'light') {
+            imgW.classList.add('hidden'); imgB.classList.remove('hidden');
+            label.textContent = 'COLOR: BLACK';
+        } else {
+            imgB.classList.add('hidden'); imgW.classList.remove('hidden');
+            label.textContent = 'COLOR: WHITE';
+        }
+    }
+
+    window.onload = () => {
+        const savedTheme = localStorage.getItem('grok_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateAirPodsUI(savedTheme);
+    };
+
+    function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('open');
+    
+    // Optional: Animate hamburger to an 'X'
+    const spans = document.querySelectorAll('.hamburger span');
+    spans.forEach(span => span.classList.toggle('active'));
+}
+</script>
+</body>
+</html>

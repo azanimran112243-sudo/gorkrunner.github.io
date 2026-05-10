@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Grokrunner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Rajdhani:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ── THEME VARIABLES ── */
+        :root {
+            --bg: #ffffff;
+            --text: #111111;
+            --accent: #c0392b;
+            --card: #f4f4f4;
+            --line: rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] {
+            --bg: #0d0d0d;
+            --text: #ffffff;
+            --card: #161616;
+            --line: rgba(255,255,255,0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Rajdhani', sans-serif; 
+            transition: 0.4s;
+            line-height: 1.6;
+        }
+
+        /* ── HEADER ── */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+        }
+        .logo {
+            font-family: 'Oswald';
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: var(--text);
+            text-transform: uppercase;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            margin-left: 20px;
+            font-family: 'Oswald';
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* ── HERO SECTION ── */
+        .about-hero {
+            padding: 80px 5%;
+            text-align: center;
+            background: linear-gradient(to bottom, transparent, var(--card));
+        }
+        .about-hero h1 {
+            font-family: 'Oswald';
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+        .accent-text { color: var(--accent); }
+
+        /* ── PROFILE GRID ── */
+        .profile-container {
+            max-width: 1100px;
+            margin: -50px auto 100px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            padding: 0 5%;
+        }
+
+        .profile-image-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            height: fit-content;
+        }
+        .profile-image-card img {
+            width: 100%;
+            border-radius: 4px;
+            filter: grayscale(100%);
+            transition: 0.5s;
+        }
+        .profile-image-card:hover img { filter: grayscale(0%); }
+
+        .info-content h2 {
+            font-family: 'Oswald';
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        .bio-text {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* ── SKILLS & STUDIES ── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .skill-item h4 {
+            font-family: 'Oswald';
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        .skill-bar {
+            height: 4px;
+            background: var(--line);
+            width: 100%;
+            position: relative;
+        }
+        .skill-progress {
+            position: absolute;
+            height: 100%;
+            background: var(--accent);
+        }
+
+        .studies-box {
+            margin-top: 40px;
+            background: var(--card);
+            padding: 25px;
+            border-left: 2px solid var(--accent);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 850px) {
+            .profile-container { grid-template-columns: 1fr; margin-top: 20px; }
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a class="logo" href="index.html">Gro<span style="color:var(--accent)">kru</span>nner</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="product.html">Shop</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" onclick="toggleTheme()">Theme</a>
+        </nav>
+    </header>
+
+    <section class="about-hero">
+        <h1>THE VISIONARY <span class="accent-text">FOUNDER</span></h1>
+        <p style="text-transform: uppercase; letter-spacing: 3px; opacity: 0.6;">Redefining Premium Retail</p>
+    </section>
+
+    <main class="profile-container">
+        <div class="profile-image-card">
+           <img src="Gemini_Generated_Image_7vtftu7vtftu7vtf-removebg-preview.png" alt="Founder Photo" style="width:100%; border-radius:4px;">
+            <h3 style="font-family: Oswald; font-size: 1.5rem;">AYAN IMRAN</h3>
+            <p style="color: var(--accent); font-weight: bold; text-transform: uppercase; font-size: 0.8rem;">CEO & Lead Developer</p>
+        </div>
+
+        <div class="info-content">
+            <h2>MY STORY</h2>
+            <p class="bio-text">
+                As the founder of <strong>Grokrunner</strong>, my mission is to bridge the gap between high-end technology and the modern consumer. With a background in Computer Science and a passion for minimalist design, I built this platform to offer a curated experience that values quality over quantity.
+            </p>
+
+            <h2>PROFESSIONAL SKILLS</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <h4>UI/UX Design</h4>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <h4>E-Commerce Strategy</h4>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <h4>Frontend Development</h4>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <h4>Brand Management</h4>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+                </div>
+            </div>
+
+            <div class="studies-box">
+                <h3 style="font-family: Oswald; margin-bottom: 10px;">ACADEMIC BACKGROUND</h3>
+                <p>Currently pursuing advanced studies in <strong>Computer Sciences</strong>, focusing on scalable web architectures and digital marketing ecosystems.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleTheme() {
+            const h = document.documentElement;
+            const newTheme = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            h.setAttribute('data-theme', newTheme);
+            localStorage.setItem('grok_theme', newTheme);
+        }
+
+        const savedTheme = localStorage.getItem('grok_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grokrunner - Your Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #ffffff;
+            --text: #111111;
+            --nav-bg: #ffffff;
+            --accent: #c0392b;
+            --line: rgba(0,0,0,0.1);
+            --td: 0.4s;
+        }
+        [data-theme="dark"] {
+            --bg: #0d0d0d;
+            --text: #ffffff;
+            --nav-bg: #0d0d0d;
+            --line: rgba(255,255,255,0.1);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            transition: background var(--td), color var(--td);
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ── */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+            background: var(--nav-bg); border-bottom: 1px solid var(--line);
+        }
+        .nav-row1 { display: flex; align-items: center; justify-content: space-between; padding: 15px 40px; }
+        .logo { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.5rem; text-decoration: none; color: var(--text); }
+        .logo .kru { color: var(--accent); }
+
+        /* ── CART CONTENT ── */
+        .container { padding: 140px 5% 60px; max-width: 900px; margin: 0 auto; }
+        
+        .cart-header { 
+            font-family: 'Bebas Neue', cursive; 
+            font-size: clamp(3rem, 8vw, 5rem); 
+            border-bottom: 4px solid var(--text);
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .item-img {
+            width: 80px; height: 80px;
+            background: rgba(128,128,128,0.1);
+            border-radius: 4px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .item-img img { max-width: 80%; max-height: 80%; object-fit: contain; }
+
+        .item-info h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        .item-info p { opacity: 0.6; font-size: 0.9rem; }
+
+        .item-price { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.2rem; }
+
+        /* ── SUMMARY ── */
+        .cart-summary {
+            margin-top: 40px;
+            text-align: right;
+        }
+        .total-row {
+            display: flex; justify-content: flex-end; gap: 30px;
+            font-size: 1.5rem; font-family: 'Oswald', sans-serif;
+            margin-bottom: 30px;
+        }
+
+        .checkout-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+        .checkout-btn:hover { transform: scale(1.05); }
+
+        .empty-msg { text-align: center; padding: 100px 0; display: none; }
+        .empty-msg h2 { font-family: 'Oswald', sans-serif; margin-bottom: 20px; }
+        .back-btn { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+        @media (max-width: 600px) {
+            .cart-item { grid-template-columns: 80px 1fr; }
+            .item-price { grid-column: 2; text-align: left; margin-top: -10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-row1">
+        <a class="logo" href="index.html">Gro<span class="kru">kru</span>nner</a>
+        <a href="product.html" style="color: var(--text); text-decoration: none; font-family: 'Oswald'; font-weight: 700; text-transform: uppercase; font-size: 0.9rem;">Back to Store</a>
+    </div>
+</header>
+
+<div class="container">
+    <div id="cartDisplay">
+        <div class="cart-header">
+            <span>Your Bag</span>
+            <span id="itemsLabel" style="font-size: 1.5rem; opacity: 0.5;">0 Items</span>
+        </div>
+
+        <div id="cartList">
+            <!-- Items would dynamically go here in a real app, 
+                 for now we show a summary based on your localStorage count -->
+        </div>
+
+        <div class="cart-summary">
+            <div class="total-row">
+                <span>Subtotal:</span>
+                <span id="subtotalPrice">$0.00</span>
+            </div>
+            <a href="checkout.html" class="checkout-btn">Proceed to Checkout</a>
+            <p style="margin-top: 15px; font-size: 0.8rem; opacity: 0.5; text-transform: uppercase;">Free shipping on all elite orders</p>
+        </div>
+    </div>
+
+    <div id="emptyState" class="empty-msg">
+        <h2>Your bag is empty.</h2>
+        <a href="product.html" class="back-btn">Go find some gear &rarr;</a>
+    </div>
+</div>
+
+<script>
+    function initCart() {
+    // Read the list of items
+    const items = JSON.parse(localStorage.getItem('grok_cart_items')) || [];
+    const cartList = document.getElementById('cartList');
+    const itemsLabel = document.getElementById('itemsLabel');
+    const subtotalPrice = document.getElementById('subtotalPrice');
+    const cartDisplay = document.getElementById('cartDisplay');
+    const emptyState = document.getElementById('emptyState');
+
+    if (items.length <= 0) {
+        cartDisplay.style.display = 'none';
+        emptyState.style.display = 'block';
+    } else {
+        itemsLabel.textContent = `${items.length} Items`;
+        cartList.innerHTML = ''; // Clear the placeholder
+        
+        let total = 0;
+
+        items.forEach((item, index) => {
+            // Clean price string for math (remove $ and commas)
+            const priceVal = parseFloat(item.price.replace('$', '').replace(',', ''));
+            total += priceVal;
+
+            cartList.innerHTML += `
+                <div class="cart-item">
+                    <div class="item-img"><img src="${item.img}"></div>
+                    <div class="item-info">
+                        <h3>${item.name}</h3>
+                        <button onclick="removeItem(${index})" style="background:none; border:none; color:var(--accent); cursor:pointer; font-size: 0.7rem; text-transform:uppercase; font-weight:700;">Remove Item</button>
+                    </div>
+                    <div class="item-price">${item.price}</div>
+                </div>
+            `;
+        });
+        subtotalPrice.textContent = `$${total.toLocaleString()}.00`;
+    }
+}
+
+function removeItem(index) {
+    let items = JSON.parse(localStorage.getItem('grok_cart_items'));
+    items.splice(index, 1); // Remove item at that position
+    localStorage.setItem('grok_cart_items', JSON.stringify(items));
+    localStorage.setItem('grok_cart', items.length);
+    initCart(); // Refresh the display
+}
+
+// Set theme and load cart
+const savedTheme = localStorage.getItem('grok_theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+initCart();
+</script>
+
+</body>
+</html>

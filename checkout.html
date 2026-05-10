@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Grokrunner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Rajdhani:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0d0d0d; --text: #ffffff; --accent: #c0392b; --card: #1a1a1a; --line: rgba(255,255,255,0.1); }
+        [data-theme="light"] { --bg: #ffffff; --text: #111111; --card: #f4f4f4; --line: rgba(0,0,0,0.1); }
+        
+        body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; transition: 0.4s; }
+        
+        header { padding: 20px 5%; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .logo { font-family: 'Oswald'; font-weight: 700; text-decoration: none; color: var(--text); font-size: 1.5rem; }
+        .nav-links a { color: var(--text); text-decoration: none; font-family: 'Oswald'; margin-left: 20px; text-transform: uppercase; font-size: 0.9rem; }
+
+        .checkout-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; padding: 0 5% 60px; }
+        
+        .order-summary, .payment-form { background: var(--card); padding: 30px; border: 1px solid var(--line); border-radius: 8px; }
+        h2 { font-family: 'Oswald', sans-serif; text-transform: uppercase; margin-bottom: 20px; border-bottom: 3px solid var(--accent); display: inline-block; }
+        
+        .item-display-box { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+        .item-display-box img { width: 60px; height: 60px; object-fit: contain; background: rgba(128,128,128,0.1); border-radius: 4px; }
+        
+        input, select, textarea { width: 100%; padding: 12px; margin: 10px 0; background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 4px; }
+        
+        .order-btn { width: 100%; padding: 15px; background: var(--accent); color: white; border: none; font-family: 'Oswald'; font-size: 1.2rem; cursor: pointer; transition: 0.3s; margin-top: 20px; }
+        .hidden { display: none; }
+
+        @media (max-width: 768px) { .checkout-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a class="logo" href="index.html">Gro<span style="color:var(--accent)">kru</span>nner</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+        </div>
+    </header>
+
+    <div class="checkout-container">
+        <div class="order-summary">
+            <h2>Your Order</h2>
+            <div id="orderItems">
+                </div>
+            <h3 style="margin-top:20px; font-family: Oswald;">Total: <span id="totalPrice" style="color: var(--accent);">$0.00</span></h3>
+        </div>
+
+        <div class="payment-form">
+            <h2>Shipping</h2>
+            <form id="checkoutForm">
+                <input type="text" id="custName" placeholder="Full Name" required>
+                <input type="text" id="custPhone" placeholder="WhatsApp Number" required>
+                <textarea id="custAddress" placeholder="Complete Shipping Address" rows="3" required></textarea>
+                
+                <select id="payMethod" onchange="togglePaymentDetail()">
+                    <option value="COD" style="color: #111;">Cash on Delivery</option>
+                    <option value="Online" style="color: #111;">Online Payment (JazzCash/EasyPaisa)</option>
+                </select>
+
+                <div id="onlineDetails" class="hidden">
+                    <p style="font-size: 0.8rem; color: var(--accent); margin-top: 10px;">Pay to: 03XX-XXXXXXX</p>
+                    <input type="text" id="tranID" placeholder="Transaction ID (Optional)">
+                </div>
+
+                <button type="button" class="order-btn" onclick="sendToWhatsApp()">PLACE ORDER VIA WHATSAPP</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function togglePaymentDetail() {
+            const method = document.getElementById('payMethod').value;
+            document.getElementById('onlineDetails').classList.toggle('hidden', method !== 'Online');
+        }
+
+        function loadOrder() {
+            const params = new URLSearchParams(window.location.search);
+            const container = document.getElementById('orderItems');
+            let items = [];
+            let total = 0;
+
+            // Check if it's a "Buy Now" from URL
+            if (params.get('name')) {
+                items = [{
+                    name: params.get('name'),
+                    price: params.get('price'),
+                    img: params.get('img')
+                }];
+            } else {
+                // Otherwise load from Cart
+                items = JSON.parse(localStorage.getItem('grok_cart_items')) || [];
+            }
+
+            if (items.length === 0) {
+                container.innerHTML = "<p>No items found.</p>";
+                return;
+            }
+
+            container.innerHTML = "";
+            items.forEach(item => {
+                total += parseFloat(item.price.replace('$', ''));
+                container.innerHTML += `
+                    <div class="item-display-box">
+                        <img src="${item.img}">
+                        <div>
+                            <h4 style="font-family: Oswald; text-transform:uppercase;">${item.name}</h4>
+                            <p style="font-weight: bold; opacity:0.7;">${item.price}</p>
+                        </div>
+                    </div>`;
+            });
+
+            document.getElementById('totalPrice').innerText = `$${total.toFixed(2)}`;
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const address = document.getElementById('custAddress').value;
+            const total = document.getElementById('totalPrice').innerText;
+
+            if(!name || !phone || !address) { alert("Please fill all fields"); return; }
+
+            const message = `*NEW ORDER - GROKRUNNER*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${address}%0A*Total:* ${total}%0A%0APlease confirm my order!`;
+            window.open(`https://wa.me/03316389247?text=${message}`, '_blank');
+        }
+
+        // Set theme & Load Order
+        const savedTheme = localStorage.getItem('grok_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        window.onload = loadOrder;
+
+        
+    </script>
+</body>
+</html>

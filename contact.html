@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Grokrunner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Rajdhani:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ── THEME VARIABLES ── */
+        :root {
+            --bg: #ffffff;
+            --text: #111111;
+            --accent: #c0392b;
+            --card: #f4f4f4;
+            --line: rgba(0,0,0,0.1);
+        }
+        [data-theme="dark"] {
+            --bg: #0d0d0d;
+            --text: #ffffff;
+            --card: #161616;
+            --line: rgba(255,255,255,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Rajdhani', sans-serif; 
+            transition: background 0.4s;
+            overflow-x: hidden;
+        }
+
+        /* ── HEADER ── */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+        }
+        .logo {
+            font-family: 'Oswald';
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: var(--text);
+            text-transform: uppercase;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            margin-left: 20px;
+            font-family: 'Oswald';
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* ── CONTACT SECTION ── */
+        .contact-hero {
+            text-align: center;
+            padding: 80px 5% 40px;
+        }
+        .contact-hero h1 {
+            font-family: 'Oswald';
+            font-size: clamp(3rem, 10vw, 5rem);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        .contact-hero p {
+            opacity: 0.7;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .contact-grid {
+            max-width: 1100px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 0 5% 100px;
+        }
+
+        .contact-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 40px 30px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text);
+            border-radius: 4px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Red glow on hover */
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0;
+            transition: 0.5s;
+            z-index: 0;
+        }
+        .contact-card:hover::before { opacity: 0.1; }
+
+        .contact-card * { position: relative; z-index: 1; }
+
+        .icon-box {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .contact-card h3 {
+            font-family: 'Oswald';
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .contact-card p {
+            font-weight: 700;
+            opacity: 0.8;
+            word-break: break-all;
+        }
+
+        .action-btn {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--accent);
+            color: white;
+            font-family: 'Oswald';
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            border-radius: 2px;
+        }
+
+        /* ── FOOTER LINK ── */
+        .back-home {
+            text-align: center;
+            padding-bottom: 100px;
+        }
+        .back-home a {
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+            font-family: 'Oswald';
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            header { flex-direction: column; gap: 15px; }
+            .nav-links { display: flex; gap: 10px; }
+            .nav-links a { margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a class="logo" href="index.html">Gro<span style="color:var(--accent)">kru</span>nner</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="cart.html">Bag</a>
+            <a href="#" onclick="toggleTheme()">Theme</a>
+        </nav>
+    </header>
+
+    <section class="contact-hero">
+        <p>Questions? Reach out to us.</p>
+        <h1>GET IN TOUCH</h1>
+    </section>
+
+    <div class="contact-grid">
+        <a href="https://wa.me/923316389247" class="contact-card" target="_blank">
+            <div class="icon-box">💬</div>
+            <h3>WhatsApp</h3>
+            <p>0331 6389247</p>
+            <div class="action-btn">Chat Now</div>
+        </a>
+
+        <a href="https://instagram.com/ayan_15o" class="contact-card" target="_blank">
+            <div class="icon-box">📸</div>
+            <h3>Instagram</h3>
+            <p>@ayan_15o</p>
+            <div class="action-btn">Follow Us</div>
+        </a>
+
+        <a href="mailto:1ayan1imran1@gmail.com" class="contact-card">
+            <div class="icon-box">✉️</div>
+            <h3>Email</h3>
+            <p>1ayan1imran1@gmail.com</p>
+            <div class="action-btn">Send Message</div>
+        </a>
+    </div>
+
+    <div class="back-home">
+        <a href="product.html">Return to Shop</a>
+    </div>
+
+    <script>
+        // THEME SYSTEM
+        function toggleTheme() {
+            const h = document.documentElement;
+            const newTheme = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            h.setAttribute('data-theme', newTheme);
+            localStorage.setItem('grok_theme', newTheme);
+        }
+
+        // INIT THEME
+        const savedTheme = localStorage.getItem('grok_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</body>
+</html>
